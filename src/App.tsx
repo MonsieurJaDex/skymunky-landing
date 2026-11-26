@@ -462,7 +462,7 @@ function TeamSection() {
       shortName: 'Артём Кучеренко',
       role: 'Frontend Developer',
       bio: 'Создаёт интерфейсы, которыми удобно пользоваться. От веб-приложений до мобильных.',
-      stack: ['JavaScript', 'TypeScript', 'React', 'React Native'],
+      stack: ['JavaScript', 'TypeScript', 'React', 'React Native', 'Python', 'C++', 'Swift'],
       initials: 'АК',
     },
     {
@@ -470,7 +470,7 @@ function TeamSection() {
       shortName: 'Денис Медведев',
       role: 'Backend Developer',
       bio: 'Проектирует серверную архитектуру. От микросервисов до высоконагруженных систем.',
-      stack: ['Rust', 'Go', 'Python', 'C++'],
+      stack: ['Rust', 'Go', 'Python', 'C++', 'Docker'],
       initials: 'ДМ',
     },
     {
@@ -484,9 +484,9 @@ function TeamSection() {
     {
       name: 'Рузаков Максим Андреевич',
       shortName: 'Максим Рузаков',
-      role: 'Профессиональный бездельник',
-      bio: 'Универсальный специалист. Там, где другие видят проблему, он создаёт новую.',
-      stack: ['Хаос', 'Импровизация', 'Критическое мышление', 'Мемы'],
+      role: 'Наставник · Ментор',
+      bio: 'Ментор и практик в IT. Помогает специалистам и предпринимателям выстроить стратегию роста, избежать типовых ошибок и выйти на уровень финалистов, призеров и победителей компетенций через разбор реальных задач.',
+      stack: ['Импровизация', 'Критическое мышление', 'Менторство'],
       initials: 'РМ',
     },
   ];
@@ -616,6 +616,10 @@ function TechSection() {
     {
       title: 'Дизайн и управление',
       items: ['Blender', 'Jira', 'Notion', 'Obsidian'],
+    },
+    {
+      title: 'Развертывание',
+      items: ['Docker', 'Kubernetes', 'Terraform']
     },
     {
       title: 'Методологии',
