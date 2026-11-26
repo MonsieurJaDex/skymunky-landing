@@ -1,11 +1,12 @@
-import { useEffect, useState, useRef, useCallback } from 'react';
-import { motion, useScroll, useTransform, useInView, AnimatePresence } from 'framer-motion';
+import { useEffect, useState, useRef } from 'react';
+import { motion, useInView, AnimatePresence } from 'framer-motion';
 import {
   Code2, Cpu, Globe, Layers, Rocket, Shield,
   Zap, Github, Twitter, Linkedin, Mail,
-  ChevronDown, Terminal, ArrowRight, ArrowUpRight,
-  Monitor, Smartphone, Server, Menu, X,
-  ChevronRight, Star, Users, Award, Target, Cloud
+  ChevronDown, ArrowRight, ArrowUpRight,
+  Server, Menu, X,
+  ChevronRight, Star, Users, Target, Cloud,
+  Trophy, MapPin, Calendar, Medal
 } from 'lucide-react';
 
 // ─── useMediaQuery ───
@@ -36,8 +37,7 @@ function Navbar() {
     { href: '#about', label: 'О нас' },
     { href: '#team', label: 'Команда' },
     { href: '#tech', label: 'Стек' },
-    { href: '#projects', label: 'Проекты' },
-    { href: '#contact', label: 'Контакты' },
+    { href: '#events', label: 'Достижения' },
   ];
 
   return (
@@ -73,14 +73,21 @@ function Navbar() {
           </nav>
 
           <div className="hidden md:flex items-center gap-3">
-            <motion.a
-              href="#contact"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="px-4 py-2 bg-black text-white text-sm font-medium rounded-lg hover:bg-gray-800 transition-colors"
-            >
-              Начать проект
-            </motion.a>
+            <div className="flex items-center gap-2">
+              {[
+                { icon: <Github className="w-4 h-4" />, label: 'GitHub' },
+                { icon: <Twitter className="w-4 h-4" />, label: 'Twitter' },
+                { icon: <Linkedin className="w-4 h-4" />, label: 'LinkedIn' },
+              ].map((social) => (
+                <a
+                  key={social.label}
+                  href="#"
+                  className="w-9 h-9 flex items-center justify-center text-text-muted hover:text-text-primary transition-colors"
+                >
+                  {social.icon}
+                </a>
+              ))}
+            </div>
           </div>
 
           <button
@@ -128,15 +135,6 @@ function Navbar() {
                     </a>
                   ))}
                 </nav>
-                <div className="mt-8 pt-8 border-t border-border">
-                  <a
-                    href="#contact"
-                    onClick={() => setMobileOpen(false)}
-                    className="block w-full px-4 py-3 bg-black text-white text-center text-sm font-medium rounded-lg"
-                  >
-                    Начать проект
-                  </a>
-                </div>
               </div>
             </motion.div>
           </motion.div>
@@ -152,12 +150,10 @@ function HeroSection() {
 
   return (
     <section className="relative min-h-screen flex items-center pt-16 overflow-hidden">
-      {/* Background grid - desktop only */}
       {!isMobile && (
         <div className="absolute inset-0 grid-pattern opacity-50" />
       )}
 
-      {/* Subtle gradient orb - desktop */}
       {!isMobile && (
         <>
           <div className="absolute top-20 right-1/4 w-[600px] h-[600px] bg-gradient-to-br from-gray-100 to-transparent rounded-full blur-3xl opacity-60" />
@@ -167,7 +163,6 @@ function HeroSection() {
 
       <div className="relative max-w-6xl mx-auto px-6 w-full">
         {isMobile ? (
-          /* ─── Mobile Hero ─── */
           <div className="py-16">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -177,7 +172,7 @@ function HeroSection() {
             >
               <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-surface-alt border border-border rounded-full text-xs text-text-secondary">
                 <div className="w-1.5 h-1.5 bg-green-500 rounded-full" />
-                Принимаем новые проекты
+                Финалисты «Инженеры Транспорта» 2026
               </div>
             </motion.div>
 
@@ -187,11 +182,9 @@ function HeroSection() {
               transition={{ duration: 0.6, delay: 0.1 }}
               className="text-4xl font-bold tracking-tight text-text-primary leading-[1.1] mb-4"
             >
-              Создаём
+              Команда
               <br />
-              <span className="gradient-text">цифровые</span>
-              <br />
-              продукты
+              <span className="gradient-text">SkyMunky</span>
             </motion.h1>
 
             <motion.p
@@ -200,7 +193,7 @@ function HeroSection() {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="text-text-secondary text-base leading-relaxed mb-8 max-w-sm"
             >
-              Команда инженеров и дизайнеров, которая превращает сложные задачи в простые и красивые решения.
+              Frontend, backend, дизайн и управление проектами. Превращаем идеи в работающие продукты.
             </motion.p>
 
             <motion.div
@@ -209,25 +202,24 @@ function HeroSection() {
               transition={{ duration: 0.6, delay: 0.3 }}
               className="flex gap-3 mb-12"
             >
-              <a href="#contact" className="flex-1 px-5 py-3.5 bg-black text-white text-sm font-medium rounded-xl text-center">
-                Обсудить проект
+              <a href="#team" className="flex-1 px-5 py-3.5 bg-black text-white text-sm font-medium rounded-xl text-center">
+                Наша команда
               </a>
-              <a href="#projects" className="flex-1 px-5 py-3.5 border border-border text-text-primary text-sm font-medium rounded-xl text-center hover:bg-surface-alt transition-colors">
-                Проекты
+              <a href="#events" className="flex-1 px-5 py-3.5 border border-border text-text-primary text-sm font-medium rounded-xl text-center hover:bg-surface-alt transition-colors">
+                Достижения
               </a>
             </motion.div>
 
-            {/* Mobile: Compact stats row */}
+            {/* Mobile: Compact stats */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
-              className="grid grid-cols-3 gap-3"
+              className="grid grid-cols-2 gap-3"
             >
               {[
-                { value: '50+', label: 'Проектов' },
-                { value: '5 лет', label: 'На рынке' },
-                { value: '12', label: 'Экспертов' },
+                { value: '4', label: 'Участника' },
+                { value: '2', label: 'Конкурса' },
               ].map((stat) => (
                 <div key={stat.label} className="bg-surface-alt rounded-xl p-4 text-center border border-border-light">
                   <div className="text-xl font-bold text-text-primary">{stat.value}</div>
@@ -236,7 +228,6 @@ function HeroSection() {
               ))}
             </motion.div>
 
-            {/* Mobile: Tech icons row */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -244,13 +235,12 @@ function HeroSection() {
               className="mt-8 flex items-center justify-center gap-6 text-text-muted"
             >
               <span className="text-xs text-text-muted">Стек:</span>
-              {[Code2, Server, Cpu, Cloud].map((Icon, i) => (
+              {[Code2, Server, Cpu, Layers].map((Icon, i) => (
                 <Icon key={i} className="w-5 h-5 opacity-40" />
               ))}
             </motion.div>
           </div>
         ) : (
-          /* ─── Desktop Hero ─── */
           <div className="py-24 md:py-32">
             <div className="max-w-3xl">
               <motion.div
@@ -260,8 +250,8 @@ function HeroSection() {
                 className="mb-8"
               >
                 <div className="inline-flex items-center gap-2 px-4 py-2 bg-surface-alt border border-border rounded-full text-sm text-text-secondary">
-                  <div className="w-2 h-2 bg-green-500 rounded-full" />
-                  Принимаем новые проекты на Q1 2025
+                  <Trophy className="w-4 h-4 text-text-muted" />
+                  Призёры и финалисты конкурсов 2026
                 </div>
               </motion.div>
 
@@ -271,11 +261,9 @@ function HeroSection() {
                 transition={{ duration: 0.8, delay: 0.1 }}
                 className="text-6xl lg:text-7xl font-bold tracking-tight text-text-primary leading-[1.05] mb-6"
               >
-                Создаём цифровые
+                Команда
                 <br />
-                продукты, которые
-                <br />
-                <span className="gradient-text">меняют индустрии</span>
+                <span className="gradient-text">SkyMunky</span>
               </motion.h1>
 
               <motion.p
@@ -284,8 +272,8 @@ function HeroSection() {
                 transition={{ duration: 0.6, delay: 0.3 }}
                 className="text-lg text-text-secondary leading-relaxed mb-10 max-w-xl"
               >
-                SkyMunky — команда инженеров, дизайнеров и стратегов. Мы проектируем и разрабатываем
-                технологические решения для бизнеса, который стремится вперёд.
+                Четыре специалиста — frontend, backend, дизайн и управление.
+                Объединяем технологии и креатив для создания цифровых продуктов.
               </motion.p>
 
               <motion.div
@@ -295,25 +283,25 @@ function HeroSection() {
                 className="flex items-center gap-4 mb-16"
               >
                 <motion.a
-                  href="#contact"
+                  href="#team"
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   className="px-6 py-3.5 bg-black text-white text-sm font-medium rounded-xl hover:bg-gray-800 transition-colors flex items-center gap-2"
                 >
-                  Начать проект
+                  Наша команда
                   <ArrowRight className="w-4 h-4" />
                 </motion.a>
                 <motion.a
-                  href="#projects"
+                  href="#events"
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   className="px-6 py-3.5 border border-border text-text-primary text-sm font-medium rounded-xl hover:bg-surface-alt transition-colors"
                 >
-                  Смотреть работы
+                  Достижения
                 </motion.a>
               </motion.div>
 
-              {/* Desktop: Stats + Trusted */}
+              {/* Desktop: Stats */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -322,9 +310,9 @@ function HeroSection() {
               >
                 <div className="flex items-center gap-8">
                   {[
-                    { value: '50+', label: 'Проектов' },
-                    { value: '5 лет', label: 'Опыта' },
-                    { value: '99%', label: 'NPS' },
+                    { value: '4', label: 'Участника' },
+                    { value: '2', label: 'Конкурса' },
+                    { value: '2026', label: 'Сезон' },
                   ].map((stat) => (
                     <div key={stat.label}>
                       <div className="text-2xl font-bold text-text-primary">{stat.value}</div>
@@ -332,24 +320,12 @@ function HeroSection() {
                     </div>
                   ))}
                 </div>
-                <div className="h-12 w-px bg-border" />
-                <div>
-                  <div className="text-xs text-text-muted mb-2">Нам доверяют</div>
-                  <div className="flex items-center gap-3">
-                    {['TechCorp', 'InnoLab', 'DataFlow'].map((name) => (
-                      <div key={name} className="px-3 py-1.5 bg-surface-alt border border-border rounded-md text-xs text-text-secondary font-medium">
-                        {name}
-                      </div>
-                    ))}
-                  </div>
-                </div>
               </motion.div>
             </div>
           </div>
         )}
       </div>
 
-      {/* Scroll indicator - desktop only */}
       {!isMobile && (
         <motion.div
           initial={{ opacity: 0 }}
@@ -384,21 +360,20 @@ function AboutSection() {
           >
             <span className="text-xs font-medium text-text-muted uppercase tracking-wider mb-3 block">О команде</span>
             <h2 className="text-3xl font-bold tracking-tight text-text-primary mb-4">
-              Инженерный подход к каждому проекту
+              Четыре направления — одна цель
             </h2>
             <p className="text-text-secondary leading-relaxed mb-8">
-              Мы не просто пишем код — мы решаем бизнес-задачи. Каждый проект начинается с глубокого анализа,
-              чёткой архитектуры и прозрачного процесса разработки.
+              Мы — команда из четырёх специалистов, закрывающих полный цикл создания цифрового продукта:
+              от исследования и дизайна до frontend- и backend-разработки.
             </p>
           </motion.div>
 
-          {/* Mobile: Vertical list of values */}
           <div className="space-y-3">
             {[
-              { icon: <Target className="w-5 h-5" />, title: 'Фокус на результат', desc: 'Измеримые метрики и KPI' },
-              { icon: <Shield className="w-5 h-5" />, title: 'Надёжность', desc: '99.99% uptime наших решений' },
-              { icon: <Zap className="w-5 h-5" />, title: 'Скорость', desc: 'Итерации каждые 2 недели' },
-              { icon: <Users className="w-5 h-5" />, title: 'Партнёрство', desc: 'Работаем как часть вашей команды' },
+              { icon: <Code2 className="w-5 h-5" />, title: 'Frontend', desc: 'Интерфейсы на React и React Native' },
+              { icon: <Server className="w-5 h-5" />, title: 'Backend', desc: 'Высоконагруженные системы на Rust и Go' },
+              { icon: <Layers className="w-5 h-5" />, title: 'Дизайн и Research', desc: 'Исследования, прототипы, 3D-моделирование' },
+              { icon: <Target className="w-5 h-5" />, title: 'Управление', desc: 'Agile-процессы и координация команды' },
             ].map((item, i) => (
               <motion.div
                 key={item.title}
@@ -434,11 +409,11 @@ function AboutSection() {
           >
             <span className="text-xs font-medium text-text-muted uppercase tracking-wider mb-4 block">О команде</span>
             <h2 className="text-4xl lg:text-5xl font-bold tracking-tight text-text-primary mb-6 leading-tight">
-              Инженерный подход<br />к каждому проекту
+              Четыре направления —<br />одна цель
             </h2>
             <p className="text-text-secondary leading-relaxed text-lg">
-              Мы не просто пишем код — мы решаем бизнес-задачи. Каждый проект начинается с глубокого анализа,
-              чёткой архитектуры и прозрачного процесса разработки.
+              Мы — команда из четырёх специалистов, закрывающих полный цикл создания цифрового продукта:
+              от исследования и дизайна до frontend- и backend-разработки.
             </p>
           </motion.div>
 
@@ -450,10 +425,10 @@ function AboutSection() {
             className="grid grid-cols-2 gap-4"
           >
             {[
-              { icon: <Target className="w-5 h-5" />, title: 'Фокус на результат', desc: 'Измеримые метрики и KPI для каждого проекта' },
-              { icon: <Shield className="w-5 h-5" />, title: 'Надёжность', desc: '99.99% uptime и отказоустойчивая архитектура' },
-              { icon: <Zap className="w-5 h-5" />, title: 'Скорость', desc: 'Двухнедельные спринты с демо результатов' },
-              { icon: <Users className="w-5 h-5" />, title: 'Партнёрство', desc: 'Интегрируемся в вашу команду и процессы' },
+              { icon: <Code2 className="w-5 h-5" />, title: 'Frontend', desc: 'Интерфейсы на React и React Native' },
+              { icon: <Server className="w-5 h-5" />, title: 'Backend', desc: 'Высоконагруженные системы на Rust и Go' },
+              { icon: <Layers className="w-5 h-5" />, title: 'Дизайн и Research', desc: 'Исследования, прототипы, 3D-моделирование' },
+              { icon: <Target className="w-5 h-5" />, title: 'Управление', desc: 'Agile-процессы и координация команды' },
             ].map((item, i) => (
               <motion.div
                 key={item.title}
@@ -480,15 +455,40 @@ function AboutSection() {
 // ─── Team Section ───
 function TeamSection() {
   const isMobile = useMediaQuery('(max-width: 768px)');
-  const scrollRef = useRef<HTMLDivElement>(null);
 
   const team = [
-    { name: 'Алекс Волков', role: 'CEO & Founder', bio: 'Архитектор систем с 10-летним опытом. Строит команды и продукты.', initials: 'АВ' },
-    { name: 'Мия Чен', role: 'Lead Developer', bio: 'Full-stack инженер. Превращает сложное в элегантное.', initials: 'МЧ' },
-    { name: 'Дэн Козловский', role: 'UI/UX Designer', bio: 'Перфекционист интерфейсов. Каждый пиксель обоснован.', initials: 'ДК' },
-    { name: 'Сара Новак', role: 'AI/ML Engineer', bio: 'Специалист по нейросетям. Делает данные полезными.', initials: 'СН' },
-    { name: 'Макс Стром', role: 'DevOps Lead', bio: 'Хранитель инфраструктуры. Автоматизирует всё.', initials: 'МС' },
-    { name: 'Лина Рей', role: 'Frontend Dev', bio: 'Создаёт интерфейсы, которыми приятно пользоваться.', initials: 'ЛР' },
+    {
+      name: 'Кучеренко Артем Станиславович',
+      shortName: 'Артём Кучеренко',
+      role: 'Frontend Developer',
+      bio: 'Создаёт интерфейсы, которыми удобно пользоваться. От веб-приложений до мобильных.',
+      stack: ['JavaScript', 'TypeScript', 'React', 'React Native'],
+      initials: 'АК',
+    },
+    {
+      name: 'Медведев Денис Даниилович',
+      shortName: 'Денис Медведев',
+      role: 'Backend Developer',
+      bio: 'Проектирует серверную архитектуру. От микросервисов до высоконагруженных систем.',
+      stack: ['Rust', 'Go', 'Python', 'C++'],
+      initials: 'ДМ',
+    },
+    {
+      name: 'Парфенова Мария Никитична',
+      shortName: 'Мария Парфенова',
+      role: 'Design · Research · PM',
+      bio: 'Исследует пользователей, проектирует опыт, ведёт проект от идеи до релиза.',
+      stack: ['Blender', 'Jira', 'Agile', 'Notion', 'Obsidian'],
+      initials: 'МП',
+    },
+    {
+      name: 'Рузаков Максим Андреевич',
+      shortName: 'Максим Рузаков',
+      role: 'Профессиональный бездарь',
+      bio: 'Универсальный специалист. Там, где другие видят проблему, он создаёт новую.',
+      stack: ['Хаос', 'Импровизация', 'Критическое мышление', 'Мемы'],
+      initials: 'РМ',
+    },
   ];
 
   if (isMobile) {
@@ -509,15 +509,12 @@ function TeamSection() {
             viewport={{ once: true }}
             className="text-3xl font-bold tracking-tight text-text-primary"
           >
-            Люди за кодом
+            Наши люди
           </motion.h2>
         </div>
 
         {/* Mobile: Horizontal scroll carousel */}
-        <div
-          ref={scrollRef}
-          className="flex gap-4 overflow-x-auto scroll-snap-x no-scrollbar px-6 pb-4 fade-edges"
-        >
+        <div className="flex gap-4 overflow-x-auto scroll-snap-x no-scrollbar px-6 pb-4 fade-edges">
           {team.map((member, i) => (
             <motion.div
               key={member.name}
@@ -525,19 +522,25 @@ function TeamSection() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="scroll-snap-center shrink-0 w-64 bg-surface-alt border border-border rounded-2xl p-5"
+              className="scroll-snap-center shrink-0 w-72 bg-surface-alt border border-border rounded-2xl p-5"
             >
               <div className="w-14 h-14 bg-white border border-border rounded-xl flex items-center justify-center mb-4">
                 <span className="text-sm font-bold text-text-primary">{member.initials}</span>
               </div>
-              <h3 className="font-semibold text-text-primary text-sm">{member.name}</h3>
+              <h3 className="font-semibold text-text-primary text-sm">{member.shortName}</h3>
               <p className="text-xs text-text-muted mt-0.5 mb-3">{member.role}</p>
-              <p className="text-xs text-text-secondary leading-relaxed">{member.bio}</p>
+              <p className="text-xs text-text-secondary leading-relaxed mb-4">{member.bio}</p>
+              <div className="flex flex-wrap gap-1.5">
+                {member.stack.map((s) => (
+                  <span key={s} className="px-2 py-0.5 bg-white border border-border-light rounded text-[10px] text-text-secondary font-medium">
+                    {s}
+                  </span>
+                ))}
+              </div>
             </motion.div>
           ))}
         </div>
 
-        {/* Scroll hint */}
         <div className="flex items-center justify-center gap-2 mt-4 text-text-muted">
           <ChevronRight className="w-4 h-4" />
           <span className="text-xs">Листайте</span>
@@ -558,30 +561,37 @@ function TeamSection() {
         >
           <span className="text-xs font-medium text-text-muted uppercase tracking-wider mb-4 block">Команда</span>
           <h2 className="text-4xl lg:text-5xl font-bold tracking-tight text-text-primary">
-            Люди за кодом
+            Наши люди
           </h2>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid md:grid-cols-2 gap-4">
           {team.map((member, i) => (
             <motion.div
               key={member.name}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.08 }}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
               className="group p-6 bg-surface-alt border border-border rounded-2xl card-subtle"
             >
-              <div className="flex items-start gap-4">
+              <div className="flex items-start gap-4 mb-4">
                 <div className="w-14 h-14 bg-white border border-border rounded-xl flex items-center justify-center shrink-0 group-hover:border-gray-300 transition-colors">
                   <span className="text-sm font-bold text-text-primary">{member.initials}</span>
                 </div>
-                <div>
-                  <h3 className="font-semibold text-text-primary">{member.name}</h3>
-                  <p className="text-sm text-text-muted mt-0.5">{member.role}</p>
+                <div className="flex-1 min-w-0">
+                  <h3 className="font-semibold text-text-primary text-sm leading-tight">{member.name}</h3>
+                  <p className="text-xs text-text-muted mt-1">{member.role}</p>
                 </div>
               </div>
-              <p className="text-sm text-text-secondary mt-4 leading-relaxed">{member.bio}</p>
+              <p className="text-sm text-text-secondary leading-relaxed mb-4">{member.bio}</p>
+              <div className="flex flex-wrap gap-1.5">
+                {member.stack.map((s) => (
+                  <span key={s} className="px-2.5 py-1 bg-white border border-border-light rounded-md text-xs text-text-secondary font-medium">
+                    {s}
+                  </span>
+                ))}
+              </div>
             </motion.div>
           ))}
         </div>
@@ -597,19 +607,19 @@ function TechSection() {
   const techCategories = [
     {
       title: 'Frontend',
-      items: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS'],
+      items: ['JavaScript', 'TypeScript', 'React', 'React Native'],
     },
     {
       title: 'Backend',
-      items: ['Node.js', 'Python', 'Go', 'GraphQL'],
+      items: ['Rust', 'Go', 'Python', 'C++'],
     },
     {
-      title: 'Инфраструктура',
-      items: ['AWS', 'Docker', 'Kubernetes', 'Terraform'],
+      title: 'Дизайн и управление',
+      items: ['Blender', 'Jira', 'Notion', 'Obsidian'],
     },
     {
-      title: 'Данные',
-      items: ['PostgreSQL', 'Redis', 'Elasticsearch', 'Kafka'],
+      title: 'Методологии',
+      items: ['Agile', 'Scrum', 'Research', '3D-моделирование'],
     },
   ];
 
@@ -625,7 +635,7 @@ function TechSection() {
         >
           <span className="text-xs font-medium text-text-muted uppercase tracking-wider mb-3 block">Технологии</span>
           <h2 className="text-3xl font-bold tracking-tight text-text-primary mb-3">Наш стек</h2>
-          <p className="text-sm text-text-secondary">Инструменты, которым мы доверяем</p>
+          <p className="text-sm text-text-secondary">Инструменты, с которыми мы работаем</p>
         </motion.div>
 
         <div className="space-y-4">
@@ -671,7 +681,7 @@ function TechSection() {
             Наш стек
           </h2>
           <p className="text-text-secondary text-lg max-w-xl">
-            Мы выбираем инструменты осознанно — те, что доказали свою надёжность в продакшене.
+            Инструменты и технологии, которые мы используем для создания продуктов.
           </p>
         </motion.div>
 
@@ -688,10 +698,7 @@ function TechSection() {
               <div className="text-xs font-medium text-text-muted uppercase tracking-wider mb-4">{cat.title}</div>
               <div className="space-y-2">
                 {cat.items.map((item) => (
-                  <div
-                    key={item}
-                    className="flex items-center gap-2 text-sm text-text-primary"
-                  >
+                  <div key={item} className="flex items-center gap-2 text-sm text-text-primary">
                     <div className="w-1 h-1 bg-text-muted rounded-full" />
                     {item}
                   </div>
@@ -705,44 +712,34 @@ function TechSection() {
   );
 }
 
-// ─── Projects Section ───
-function ProjectsSection() {
+// ─── Events Section ───
+function EventsSection() {
   const isMobile = useMediaQuery('(max-width: 768px)');
 
-  const projects = [
+  const events = [
     {
-      title: 'NeuroFlow',
-      category: 'AI / Machine Learning',
-      description: 'Платформа автоматизации бизнес-процессов на базе ML. Сокращение ручных операций на 70%.',
-      metrics: '70% автоматизация',
-      year: '2024',
+      title: '«Технострелка»',
+      year: '2026',
+      city: 'Нижний Новгород',
+      result: '2 место',
+      resultIcon: <Medal className="w-4 h-4" />,
+      description: 'Техническое соревнование, где команды решают инженерные задачи на скорость и точность.',
+      highlight: true,
     },
     {
-      title: 'CloudSync Pro',
-      category: 'Cloud Infrastructure',
-      description: 'Мультиоблачная инфраструктура для enterprise-клиента с гео-репликацией.',
-      metrics: '99.99% uptime',
-      year: '2024',
-    },
-    {
-      title: 'DataPulse',
-      category: 'Analytics Platform',
-      description: 'Real-time дашборд для мониторинга 200+ бизнес-метрик с предиктивной аналитикой.',
-      metrics: '200+ метрик',
-      year: '2023',
-    },
-    {
-      title: 'FinTrack',
-      category: 'Fintech',
-      description: 'Платёжная система нового поколения с поддержкой криптовалют и мгновенными транзакциями.',
-      metrics: '< 200ms latency',
-      year: '2023',
+      title: '«Инженеры Транспорта»',
+      year: '2026',
+      city: 'Москва',
+      result: 'Финалисты',
+      resultIcon: <Trophy className="w-4 h-4" />,
+      description: 'Всероссийский конкурс инженерных команд в сфере транспортных технологий и инфраструктуры.',
+      highlight: false,
     },
   ];
 
   if (isMobile) {
     return (
-      <section id="projects" className="py-20 px-6">
+      <section id="events" className="py-20 px-6">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -750,34 +747,36 @@ function ProjectsSection() {
           transition={{ duration: 0.6 }}
           className="mb-8"
         >
-          <span className="text-xs font-medium text-text-muted uppercase tracking-wider mb-3 block">Проекты</span>
-          <h2 className="text-3xl font-bold tracking-tight text-text-primary">Избранные работы</h2>
+          <span className="text-xs font-medium text-text-muted uppercase tracking-wider mb-3 block">Достижения</span>
+          <h2 className="text-3xl font-bold tracking-tight text-text-primary">Мероприятия и конкурсы</h2>
         </motion.div>
 
         <div className="space-y-3">
-          {projects.map((project, i) => (
+          {events.map((event, i) => (
             <motion.div
-              key={project.title}
+              key={event.title}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="bg-surface-alt border border-border rounded-xl p-5"
+              className={`rounded-xl p-5 border ${event.highlight ? 'bg-black text-white border-black' : 'bg-surface-alt border-border'}`}
             >
-              <div className="flex items-start justify-between mb-2">
+              <div className="flex items-start justify-between mb-3">
                 <div>
-                  <h3 className="font-semibold text-text-primary">{project.title}</h3>
-                  <p className="text-xs text-text-muted mt-0.5">{project.category}</p>
+                  <h3 className={`font-semibold ${event.highlight ? 'text-white' : 'text-text-primary'}`}>{event.title}</h3>
+                  <div className={`flex items-center gap-3 mt-1 text-xs ${event.highlight ? 'text-gray-400' : 'text-text-muted'}`}>
+                    <span className="flex items-center gap-1"><Calendar className="w-3 h-3" />{event.year}</span>
+                    <span className="flex items-center gap-1"><MapPin className="w-3 h-3" />{event.city}</span>
+                  </div>
                 </div>
-                <span className="text-xs text-text-muted bg-white px-2 py-1 rounded border border-border-light">
-                  {project.year}
-                </span>
+                <div className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium ${event.highlight ? 'bg-white/10 text-white' : 'bg-white border border-border text-text-primary'}`}>
+                  {event.resultIcon}
+                  {event.result}
+                </div>
               </div>
-              <p className="text-sm text-text-secondary leading-relaxed mb-3">{project.description}</p>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-white border border-border rounded-md text-xs font-medium text-text-primary">
-                <Star className="w-3 h-3" />
-                {project.metrics}
-              </div>
+              <p className={`text-sm leading-relaxed ${event.highlight ? 'text-gray-300' : 'text-text-secondary'}`}>
+                {event.description}
+              </p>
             </motion.div>
           ))}
         </div>
@@ -786,110 +785,7 @@ function ProjectsSection() {
   }
 
   return (
-    <section id="projects" className="py-32 px-6 border-t border-border">
-      <div className="max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-16 flex items-end justify-between"
-        >
-          <div>
-            <span className="text-xs font-medium text-text-muted uppercase tracking-wider mb-4 block">Проекты</span>
-            <h2 className="text-4xl lg:text-5xl font-bold tracking-tight text-text-primary">
-              Избранные работы
-            </h2>
-          </div>
-          <a href="#" className="hidden md:flex items-center gap-1 text-sm text-text-secondary hover:text-text-primary transition-colors">
-            Все проекты <ArrowUpRight className="w-4 h-4" />
-          </a>
-        </motion.div>
-
-        <div className="grid md:grid-cols-2 gap-4">
-          {projects.map((project, i) => (
-            <motion.div
-              key={project.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="group p-8 bg-surface-alt border border-border rounded-2xl card-subtle cursor-pointer"
-            >
-              <div className="flex items-start justify-between mb-4">
-                <div>
-                  <span className="text-xs text-text-muted font-medium">{project.category}</span>
-                  <h3 className="text-xl font-semibold text-text-primary mt-1 group-hover:text-black transition-colors">
-                    {project.title}
-                  </h3>
-                </div>
-                <ArrowUpRight className="w-5 h-5 text-text-muted group-hover:text-text-primary transition-colors" />
-              </div>
-              <p className="text-text-secondary text-sm leading-relaxed mb-6">{project.description}</p>
-              <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-border rounded-lg text-xs font-medium text-text-primary">
-                  <Star className="w-3 h-3" />
-                  {project.metrics}
-                </span>
-                <span className="text-xs text-text-muted">{project.year}</span>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ─── Process Section (Desktop: timeline, Mobile: compact) ───
-function ProcessSection() {
-  const isMobile = useMediaQuery('(max-width: 768px)');
-
-  const steps = [
-    { num: '01', title: 'Аналитика', desc: 'Глубокое погружение в бизнес-задачу, исследование рынка и пользователей' },
-    { num: '02', title: 'Проектирование', desc: 'Архитектура решения, прототипы, техническая спецификация' },
-    { num: '03', title: 'Разработка', desc: 'Итеративная разработка с демо каждые 2 недели' },
-    { num: '04', title: 'Запуск', desc: 'Деплой, мониторинг, оптимизация и поддержка' },
-  ];
-
-  if (isMobile) {
-    return (
-      <section className="py-20 px-6 bg-surface-alt border-y border-border">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-8"
-        >
-          <span className="text-xs font-medium text-text-muted uppercase tracking-wider mb-3 block">Процесс</span>
-          <h2 className="text-3xl font-bold tracking-tight text-text-primary">Как мы работаем</h2>
-        </motion.div>
-
-        <div className="space-y-0">
-          {steps.map((step, i) => (
-            <motion.div
-              key={step.num}
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="flex gap-4 py-4 border-b border-border last:border-0"
-            >
-              <span className="text-xs font-mono text-text-muted mt-1 shrink-0">{step.num}</span>
-              <div>
-                <div className="font-medium text-text-primary text-sm">{step.title}</div>
-                <div className="text-xs text-text-muted mt-1 leading-relaxed">{step.desc}</div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-    );
-  }
-
-  return (
-    <section className="py-32 px-6 border-t border-border">
+    <section id="events" className="py-32 px-6 border-t border-border">
       <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -898,206 +794,57 @@ function ProcessSection() {
           transition={{ duration: 0.6 }}
           className="mb-16"
         >
-          <span className="text-xs font-medium text-text-muted uppercase tracking-wider mb-4 block">Процесс</span>
-          <h2 className="text-4xl lg:text-5xl font-bold tracking-tight text-text-primary">
-            Как мы работаем
+          <span className="text-xs font-medium text-text-muted uppercase tracking-wider mb-4 block">Достижения</span>
+          <h2 className="text-4xl lg:text-5xl font-bold tracking-tight text-text-primary mb-4">
+            Мероприятия и конкурсы
           </h2>
+          <p className="text-text-secondary text-lg max-w-xl">
+            Результаты нашего участия в технических соревнованиях и инженерных конкурсах.
+          </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-4 gap-0">
-          {steps.map((step, i) => (
+        <div className="grid md:grid-cols-2 gap-4">
+          {events.map((event, i) => (
             <motion.div
-              key={step.num}
+              key={event.title}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.15 }}
-              className="relative p-6 border-l border-border first:border-l-0 md:first:border-l md:last:border-r"
+              className={`group p-8 rounded-2xl border transition-all duration-300 ${
+                event.highlight
+                  ? 'bg-black text-white border-black hover:bg-gray-900'
+                  : 'bg-surface-alt border-border card-subtle'
+              }`}
             >
-              <span className="text-xs font-mono text-text-muted">{step.num}</span>
-              <h3 className="text-lg font-semibold text-text-primary mt-3 mb-2">{step.title}</h3>
-              <p className="text-sm text-text-secondary leading-relaxed">{step.desc}</p>
+              <div className="flex items-start justify-between mb-6">
+                <div>
+                  <h3 className={`text-xl font-semibold ${event.highlight ? 'text-white' : 'text-text-primary'}`}>
+                    {event.title}
+                  </h3>
+                  <div className={`flex items-center gap-4 mt-2 text-sm ${event.highlight ? 'text-gray-400' : 'text-text-muted'}`}>
+                    <span className="flex items-center gap-1.5">
+                      <Calendar className="w-4 h-4" />
+                      {event.year}
+                    </span>
+                    <span className="flex items-center gap-1.5">
+                      <MapPin className="w-4 h-4" />
+                      {event.city}
+                    </span>
+                  </div>
+                </div>
+                <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium ${
+                  event.highlight ? 'bg-white/10 text-white' : 'bg-white border border-border text-text-primary'
+                }`}>
+                  {event.resultIcon}
+                  {event.result}
+                </div>
+              </div>
+              <p className={`text-sm leading-relaxed ${event.highlight ? 'text-gray-300' : 'text-text-secondary'}`}>
+                {event.description}
+              </p>
             </motion.div>
           ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ─── Contact Section ───
-function ContactSection() {
-  const isMobile = useMediaQuery('(max-width: 768px)');
-
-  if (isMobile) {
-    return (
-      <section id="contact" className="py-20 px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          <span className="text-xs font-medium text-text-muted uppercase tracking-wider mb-3 block">Контакты</span>
-          <h2 className="text-3xl font-bold tracking-tight text-text-primary mb-3">
-            Давайте обсудим
-          </h2>
-          <p className="text-sm text-text-secondary mb-8">
-            Расскажите о вашем проекте — мы ответим в течение 24 часов.
-          </p>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="space-y-4"
-        >
-          <input
-            type="text"
-            placeholder="Имя"
-            className="w-full px-4 py-3.5 bg-surface-alt border border-border rounded-xl text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-gray-400 transition-colors"
-          />
-          <input
-            type="email"
-            placeholder="Email"
-            className="w-full px-4 py-3.5 bg-surface-alt border border-border rounded-xl text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-gray-400 transition-colors"
-          />
-          <textarea
-            rows={4}
-            placeholder="Опишите ваш проект..."
-            className="w-full px-4 py-3.5 bg-surface-alt border border-border rounded-xl text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-gray-400 transition-colors resize-none"
-          />
-          <button className="w-full py-3.5 bg-black text-white text-sm font-medium rounded-xl hover:bg-gray-800 transition-colors">
-            Отправить
-          </button>
-        </motion.div>
-
-        {/* Mobile: Contact info cards */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="mt-8 grid grid-cols-2 gap-3"
-        >
-          {[
-            { icon: <Mail className="w-4 h-4" />, label: 'Email', value: 'hi@skymunky.dev' },
-            { icon: <Globe className="w-4 h-4" />, label: 'Сайт', value: 'skymunky.dev' },
-          ].map((item) => (
-            <div key={item.label} className="p-3 bg-surface-alt border border-border rounded-xl text-center">
-              <div className="flex items-center justify-center gap-1.5 text-text-muted mb-1">
-                {item.icon}
-                <span className="text-xs">{item.label}</span>
-              </div>
-              <div className="text-xs font-medium text-text-primary">{item.value}</div>
-            </div>
-          ))}
-        </motion.div>
-      </section>
-    );
-  }
-
-  return (
-    <section id="contact" className="py-32 px-6 border-t border-border">
-      <div className="max-w-6xl mx-auto">
-        <div className="grid md:grid-cols-2 gap-16">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <span className="text-xs font-medium text-text-muted uppercase tracking-wider mb-4 block">Контакты</span>
-            <h2 className="text-4xl lg:text-5xl font-bold tracking-tight text-text-primary mb-6">
-              Давайте обсудим<br />ваш проект
-            </h2>
-            <p className="text-text-secondary text-lg leading-relaxed mb-8">
-              Расскажите о вашей задаче — мы предложим оптимальное решение и оценим сроки.
-              Отвечаем в течение 24 часов.
-            </p>
-
-            <div className="space-y-4">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-surface-alt border border-border rounded-lg flex items-center justify-center">
-                  <Mail className="w-4 h-4 text-text-secondary" />
-                </div>
-                <div>
-                  <div className="text-xs text-text-muted">Email</div>
-                  <div className="text-sm font-medium text-text-primary">hi@skymunky.dev</div>
-                </div>
-              </div>
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-surface-alt border border-border rounded-lg flex items-center justify-center">
-                  <Globe className="w-4 h-4 text-text-secondary" />
-                </div>
-                <div>
-                  <div className="text-xs text-text-muted">Локация</div>
-                  <div className="text-sm font-medium text-text-primary">Remote-first, Global</div>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-3 mt-8">
-              {[
-                { icon: <Github className="w-4 h-4" />, label: 'GitHub' },
-                { icon: <Twitter className="w-4 h-4" />, label: 'Twitter' },
-                { icon: <Linkedin className="w-4 h-4" />, label: 'LinkedIn' },
-              ].map((social) => (
-                <a
-                  key={social.label}
-                  href="#"
-                  className="w-10 h-10 bg-surface-alt border border-border rounded-lg flex items-center justify-center text-text-secondary hover:text-text-primary hover:border-gray-300 transition-all"
-                >
-                  {social.icon}
-                </a>
-              ))}
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            <div className="bg-surface-alt border border-border rounded-2xl p-8">
-              <div className="space-y-4">
-                <div>
-                  <label className="text-xs font-medium text-text-muted mb-1.5 block">Имя</label>
-                  <input
-                    type="text"
-                    placeholder="Ваше имя"
-                    className="w-full px-4 py-3 bg-white border border-border rounded-lg text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-gray-400 transition-colors"
-                  />
-                </div>
-                <div>
-                  <label className="text-xs font-medium text-text-muted mb-1.5 block">Email</label>
-                  <input
-                    type="email"
-                    placeholder="your@email.com"
-                    className="w-full px-4 py-3 bg-white border border-border rounded-lg text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-gray-400 transition-colors"
-                  />
-                </div>
-                <div>
-                  <label className="text-xs font-medium text-text-muted mb-1.5 block">Сообщение</label>
-                  <textarea
-                    rows={4}
-                    placeholder="Расскажите о вашем проекте..."
-                    className="w-full px-4 py-3 bg-white border border-border rounded-lg text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-gray-400 transition-colors resize-none"
-                  />
-                </div>
-                <motion.button
-                  whileHover={{ scale: 1.01 }}
-                  whileTap={{ scale: 0.99 }}
-                  className="w-full py-3.5 bg-black text-white text-sm font-medium rounded-lg hover:bg-gray-800 transition-colors"
-                >
-                  Отправить заявку
-                </motion.button>
-              </div>
-            </div>
-          </motion.div>
         </div>
       </div>
     </section>
@@ -1114,12 +861,23 @@ function Footer() {
             <span className="text-white text-[8px] font-bold">SM</span>
           </div>
           <span className="text-sm text-text-muted">
-            © 2024 SkyMunky. Все права защищены.
+            © 2026 SkyMunky
           </span>
         </div>
-        <div className="flex items-center gap-6">
-          <a href="#" className="text-xs text-text-muted hover:text-text-primary transition-colors">Политика конфиденциальности</a>
-          <a href="#" className="text-xs text-text-muted hover:text-text-primary transition-colors">Условия использования</a>
+        <div className="flex items-center gap-4">
+          {[
+            { icon: <Github className="w-4 h-4" />, label: 'GitHub' },
+            { icon: <Twitter className="w-4 h-4" />, label: 'Twitter' },
+            { icon: <Linkedin className="w-4 h-4" />, label: 'LinkedIn' },
+          ].map((social) => (
+            <a
+              key={social.label}
+              href="#"
+              className="w-8 h-8 flex items-center justify-center text-text-muted hover:text-text-primary transition-colors"
+            >
+              {social.icon}
+            </a>
+          ))}
         </div>
       </div>
     </footer>
@@ -1135,9 +893,7 @@ export default function App() {
       <AboutSection />
       <TeamSection />
       <TechSection />
-      <ProcessSection />
-      <ProjectsSection />
-      <ContactSection />
+      <EventsSection />
       <Footer />
     </div>
   );
